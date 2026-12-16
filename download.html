@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>의용소방대 앱 다운로드 안내</title>
+<meta property="og:title" content="의용소방대 앱 다운로드">
+<meta property="og:description" content="인터넷 브라우저로 열어 앱 다운로드를 진행하세요.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3fa;color:#14263e;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;line-height:1.6;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(100%,480px);background:white;border:1px solid #dce5f0;border-radius:24px;padding:32px 24px;box-shadow:0 12px 36px #183a6412;text-align:center}.badge{display:inline-block;background:#eaf2ff;color:#2457a0;font-size:14px;font-weight:750;padding:5px 13px;border-radius:30px}.icon{width:76px;height:76px;background:#eaf2ff;color:#205ec5;display:grid;place-items:center;border-radius:23px;margin:22px auto 15px;font-size:40px;font-weight:700}h1{font-size:27px;line-height:1.35;letter-spacing:-1px;margin:10px 0}p{font-size:17px;color:#47576e;word-break:keep-all;margin:12px 0 22px}button,.primary{width:100%;min-height:58px;border-radius:13px;font:inherit;font-size:19px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}.primary{background:#1859c5;color:white;border:0}.secondary{margin-top:10px;border:1px solid #cbd7e7;background:white;color:#25466e;font-size:16px}.help{background:#f4f7fb;border-radius:14px;padding:15px;margin-top:24px;text-align:left;font-size:15px;color:#364b66}.help strong{display:block;margin-bottom:7px}ol{padding-left:23px;margin:8px 0}input{width:100%;font-size:13px;padding:9px;border:1px solid #ccd7e4;border-radius:7px;background:white;color:#364b66}small{display:block;color:#66758a;margin-top:18px;font-size:13px}#status{min-height:1.5em;font-size:14px;margin:8px 0;color:#2358a1}a:focus-visible,button:focus-visible{outline:3px solid #f5a623;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">의용소방대 활동관리 앱</span>
+<div class="icon" aria-hidden="true">↗</div>
+<h1 id="heading">인터넷 브라우저로 열어주세요</h1>
+<p id="description">카카오톡 안에서는 앱 다운로드가 정상적으로 되지 않을 수 있습니다. 아래 버튼을 눌러 일반 인터넷 브라우저에서 진행해 주세요.</p>
+<a class="primary" id="open" href="http://211.226.119.16:9091/download.page" rel="noreferrer">인터넷 브라우저로 열기 ↗</a>
+<button class="secondary" type="button" id="copy">다운로드 주소 복사하기</button>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="help"><strong>버튼을 눌러도 안 열리나요?</strong>
+<ol><li>카카오톡 화면의 메뉴에서 ‘다른 브라우저로 열기’를 선택하세요.</li><li>또는 위의 주소 복사 버튼을 누른 뒤 삼성 인터넷, 크롬 또는 Safari를 열어 주소창에 붙여넣으세요.</li></ol>
+<input id="address" aria-label="원본 다운로드 주소" value="http://211.226.119.16:9091/download.page" readonly>
+</div>
+<small>이 페이지는 다운로드 사이트로 연결만 합니다. 개인정보를 수집하지 않습니다. 원본 사이트는 HTTP 주소입니다.</small>
+</main>
+<script>
+(() => {
+ const target = 'http://211.226.119.16:9091/download.page';
+ const ua = navigator.userAgent || '';
+ const kakao = /KAKAOTALK/i.test(ua);
+ const otherInApp = /Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(ua);
+ const bot = /bot|crawler|spider|scrap|preview/i.test(ua);
+ const open = document.getElementById('open');
+ const status = document.getElementById('status');
+ if (kakao) {
+   open.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target);
+   open.addEventListener('click', () => {status.textContent = '브라우저가 열리지 않으면 아래 안내를 따라 주세요.';});
+ } else if (!otherInApp) {
+   document.getElementById('heading').textContent = '다운로드 페이지로 이동합니다';
+   document.getElementById('description').textContent = '자동으로 이동하지 않으면 아래 버튼을 눌러 주세요.';
+   open.textContent = '다운로드 페이지 열기 ↗';
+   if (!bot) setTimeout(() => location.replace(target), 650);
+ }
+ document.getElementById('copy').addEventListener('click', async () => {
+   try {
+     if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(target);
+     else { const field = document.getElementById('address'); field.focus(); field.select(); field.setSelectionRange(0, field.value.length); if (!document.execCommand('copy')) throw Error(); }
+     status.textContent = '주소를 복사했습니다. 인터넷 앱 주소창에 붙여넣으세요.';
+   } catch (_) {
+     const field = document.getElementById('address'); field.focus(); field.select(); field.setSelectionRange(0, field.value.length);
+     status.textContent = '아래 주소를 길게 눌러 복사해 주세요.';
+   }
+ });
+})();
+</script>
+</body>
+</html>
